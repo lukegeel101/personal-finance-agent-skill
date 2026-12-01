@@ -5,7 +5,7 @@ description: Coordinate privacy-first personal finance audits across generic ban
 
 # Personal Finance Control Center
 
-Use this skill for budgeting, spending analysis, recurring-charge audits, subscription review, debt planning, savings goals, financial-account summaries, and multi-agent finance coordination.
+Use this skill for budgeting, spending analysis, recurring-charge audits, subscription review, debt planning, savings goals, weekly goal check-ins, financial-account summaries, and multi-agent finance coordination.
 
 ## Default authority
 
@@ -84,6 +84,7 @@ Return:
 ## Supporting references
 
 - Read [references/control-center-workflow.md](references/control-center-workflow.md) for coordination and write-back details.
+- Read [references/goal-check-in.md](references/goal-check-in.md) when the user is saving toward a large goal or asks for a weekly check-in.
 - Read [references/data-contract.md](references/data-contract.md) before writing an adapter or changing normalized data.
 - Read [references/privacy-security.md](references/privacy-security.md) before handling real financial data or connector scopes.
 - Use [examples/prompts.md](examples/prompts.md) for common invocations.

@@ -16,6 +16,15 @@ Do not infer a product from an ambiguous descriptor.
 Create an approval queue for possible cancellations, but do not cancel anything.
 ```
 
+## Weekly goal check-in
+
+```text
+Use $personal-finance-agent-skill to run my weekly check-in against my home down payment goal.
+Report liquid net, its change over four weeks, the next milestone, and my monthly card interest.
+Give a verdict on last week's commitments from the account data, then help me pick up to three for this week.
+Do not move money or contact a provider.
+```
+
 ## Debt plan
 
 ```text
