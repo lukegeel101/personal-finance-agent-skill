@@ -30,6 +30,42 @@ The public CSV adapter expects these columns in this order:
 transaction_ref,account_ref,posted_at,amount,currency,description,category,source_ref,evidence_status
 ```
 
+### Fictional bank export
+
+`BankExportConnector` reads `data/sample/bank-export.csv` with the same
+fictional account metadata as the normalized example. Try it from the root:
+
+```sh
+PYTHONPATH=src python3 - <<'PY'
+from datetime import date
+from pathlib import Path
+from finance_control import BankExportConnector
+
+sample = Path("data/sample")
+bank = BankExportConnector(sample / "accounts.json", sample / "bank-export.csv", "mock-csv-source")
+batch = bank.sync(date(2026, 7, 1), date(2026, 7, 31))
+print(batch.actual_oldest, batch.actual_newest)  # 2026-07-03 2026-07-10
+PY
+```
+
+| Export column | Normalized value |
+| --- | --- |
+| `Reference`, `Account` | Source transaction ID and account reference |
+| `Posted`, `Details`, `Currency` | Posting date, description and account currency |
+| `Debit`, `Credit` | Exactly one positive magnitude; debits become negative, credits positive |
+| `Type` | `PURCHASE` → `other`, `TRANSFER` → `internal_transfer`, `CARD PAYMENT` → `credit_card_payment`, `REFUND` → `refund`, `CASHBACK` → `cashback` |
+
+This example expects the exact header shown in the file, ISO dates and plain
+decimal amounts with up to 12 integer digits and two fractional digits. It
+does not guess types from descriptions, convert currencies or handle pending
+transactions. The source is the constructor's `source_ref`; evidence stays
+`CONNECTED_SNAPSHOT`, not independent confirmation. Actual dates bound the
+returned records, not the completeness of the statement.
+
+When combining imports, run `deduplicate_transactions` before `purchase_spending`
+with the configured exclusions. Only the 18.75 book purchase counts in this
+example. The adapter doesn't replace the default sample or initiate any action.
+
 ## Balance
 
 A balance record contains account reference, current or available amount, currency, observed time, source reference, and freshness note.

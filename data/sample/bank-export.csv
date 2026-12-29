@@ -1,0 +1,6 @@
+Reference,Account,Posted,Details,Type,Debit,Credit,Currency
+bank-a,acct-checking-example,2026-07-08,"Example Books, West",PURCHASE,18.75,,USD
+bank-b,acct-checking-example,2026-07-03,Example Savings,TRANSFER,90.00,,USD
+bank-c,acct-checking-example,2026-07-04,Example Card,CARD PAYMENT,25.00,,USD
+bank-d,acct-checking-example,2026-07-10,Example Books Return,REFUND,,3.00,USD
+bank-e,acct-checking-example,2026-07-09,Example Rewards,CASHBACK,,1.25,USD
