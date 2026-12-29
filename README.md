@@ -189,7 +189,7 @@ After an action, direct provider or merchant evidence is still required before t
 `src/finance_control/adapters.py` defines a provider-neutral `FinancialConnector` protocol.
 Provider-specific authentication and API behavior belong in private adapters or separate integration packages.
 
-The included CSV adapter is read-only and operates only on fictional mock data.
+Both CSV examples are read-only and use fictional data: the normalized file and a [bank export with debit and credit columns](references/data-contract.md#fictional-bank-export).
 
 ## Privacy model
 
